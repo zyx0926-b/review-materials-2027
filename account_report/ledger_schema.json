@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["reference_id", "thread_id", "date", "speaker_role", "element_id", "source_text"],
+  "properties": {
+    "reference_id": {"type": "string"},
+    "thread_id": {"type": "string"},
+    "date": {"type": "string"},
+    "speaker_role": {"type": "string"},
+    "element_id": {"type": "string"},
+    "core_score": {"type": ["number", "null"]},
+    "labels": {"type": "object"},
+    "source_text": {"type": "string"},
+    "evidence_span": {"type": ["string", "null"]},
+    "comment_capture_status": {"type": "string"},
+    "unique_stock_code": {"type": ["string", "null"]}
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "frozen_arce_checkpoint_step": 12500,
+  "frozen_modules": ["encoder", "CORE head", "parallel label heads", "element selector"],
+  "window_wordpieces": 384,
+  "window_stride": 128,
+  "candidate_max_span_wordpieces": [32, 64, 128, 256, 382],
+  "selected_max_span_wordpieces": 256,
+  "span_head_dimension": 256,
+  "dropout": 0.1,
+  "micro_batch_size": 16,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0003,
+  "epochs": 2,
+  "selected_epoch": 2,
+  "answerability_margin_threshold": -3.882110595703125,
+  "selection_rule": "validation token F1, then exact match, shorter maximum span, and higher rejection threshold",
+  "null_rule": "return no span when the best text span does not beat the CLS no-answer score by the frozen margin"
+}

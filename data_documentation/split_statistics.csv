@@ -1,0 +1,5 @@
+split,threads,accounts,public_risk_lead_source,ordinary_financial_source,core_positive,core_negative,core_unknown
+TRAIN,159943,70,78542,81401,2180,146131,11632
+VALIDATION,19805,15,11225,8580,278,18099,1428
+TEST,20252,12,10233,10019,271,18557,1424
+TOTAL,200000,97,100000,100000,2729,182787,14484

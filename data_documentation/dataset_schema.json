@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ARCE thread record",
+  "type": "object",
+  "required": ["case_id", "split", "elements", "y_core", "labels", "label_mask"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "split": {"enum": ["TRAIN", "VALIDATION", "TEST"]},
+    "created_at": {"type": ["string", "null"]},
+    "y_core": {"enum": ["0", "1", "U"]},
+    "labels": {
+      "type": "object",
+      "required": ["T0", "B1", "B2", "B3", "B4", "S1", "S2", "S4"],
+      "additionalProperties": {"enum": ["0", "1", "U"]}
+    },
+    "label_mask": {
+      "type": "object",
+      "additionalProperties": {"enum": [0, 1]}
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["element_id", "role", "text"],
+        "properties": {
+          "element_id": {"type": "string"},
+          "role": {"enum": ["OWNER_POST", "OWNER_COMMENT", "COMMUNITY_COMMENT", "QUOTED_SOURCE", "ROLE_UNCERTAIN"]},
+          "text": {"type": "string"}
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "element_id", "role", "char_start", "char_end", "text"],
+        "properties": {
+          "label": {"enum": ["CORE", "T0", "B1", "B2", "B3", "B4", "S1", "S2", "S4"]},
+          "element_id": {"type": "string"},
+          "role": {"type": "string"},
+          "char_start": {"type": "integer", "minimum": 0},
+          "char_end": {"type": "integer", "minimum": 1},
+          "text": {"type": "string"}
+        }
+      }
+    }
+  }
+}

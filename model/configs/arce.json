@@ -1,0 +1,42 @@
+{
+  "model_name": "ARCE_FULL_CONTROLLED_512",
+  "base_encoder": "hfl/chinese-macbert-base",
+  "domain_adapted_encoder": "PATH_TO_TRAIN_ONLY_DAPT_ENCODER",
+  "tasks": ["CORE", "T0", "B1", "B2", "B3", "B4", "S1", "S2", "S4"],
+  "max_wordpieces_per_call": 512,
+  "max_elements": 16,
+  "role_budget_ratio": {
+    "OWNER_POST": 0.5,
+    "OWNER_COMMENT": 0.25,
+    "COMMUNITY_COMMENT": 0.1875,
+    "CONTEXT_OTHER": 0.0625
+  },
+  "work_dim": 256,
+  "stream_layers": 2,
+  "attention_heads": 4,
+  "ffn_dim": 1024,
+  "dropout": 0.1,
+  "training": {
+    "optimizer": "AdamW",
+    "micro_batch_size": 4,
+    "effective_batch_size": 16,
+    "approximate_steps_per_epoch": 9996,
+    "max_steps": 20000,
+    "evaluation_interval": 500,
+    "minimum_steps_before_early_stop": 10000,
+    "early_stop_patience": 6,
+    "learning_rate": 0.00002,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "element_loss_weight": 0.25,
+    "role_swap_loss_weight": 0.15,
+    "role_swap_margin": 0.15,
+    "role_swap_interval": 4,
+    "role_swap_micro_batch_size": 2,
+    "seed": 42,
+    "checkpoint_metric": "validation CORE AUPRC",
+    "threshold_rule": "maximum validation CORE F1"
+  },
+  "final_stability_seeds": [42, 43, 44],
+  "source_identity_is_model_input": false
+}

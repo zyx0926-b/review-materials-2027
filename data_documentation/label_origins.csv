@@ -1,0 +1,4 @@
+origin,threads,training_use
+audited_model_negative,192603,negative supervision when the task is scored
+human_confirmed_candidate_positive,6349,human reference layer
+unscored_or_invalid,1048,no supervised target

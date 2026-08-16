@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "case_id",
+    "record_status",
+    "labels",
+    "scores",
+    "evidence",
+    "review_flags",
+    "decision_note"
+  ],
+  "properties": {
+    "schema_version": {"const": "arce-llm-evaluation"},
+    "case_id": {"type": "string"},
+    "record_status": {
+      "enum": ["OK", "ABSTAIN", "INSUFFICIENT_CONTEXT", "EXCLUDE"]
+    },
+    "labels": {
+      "type": "object",
+      "required": ["CORE", "T0", "B1", "B2", "B3", "B4", "S1", "S2", "S4"],
+      "additionalProperties": false,
+      "properties": {
+        "CORE": {"enum": [0, 1, "U"]},
+        "T0": {"enum": [0, 1, "U"]},
+        "B1": {"enum": [0, 1, "U"]},
+        "B2": {"enum": [0, 1, "U"]},
+        "B3": {"enum": [0, 1, "U"]},
+        "B4": {"enum": [0, 1, "U"]},
+        "S1": {"enum": [0, 1, "U"]},
+        "S2": {"enum": [0, 1, "U"]},
+        "S4": {"enum": [0, 1, "U"]}
+      }
+    },
+    "scores": {
+      "type": "object",
+      "required": ["CORE", "T0", "B1", "B2", "B3", "B4", "S1", "S2", "S4"],
+      "additionalProperties": false,
+      "properties": {
+        "CORE": {"type": "number", "minimum": 0, "maximum": 100},
+        "T0": {"type": "number", "minimum": 0, "maximum": 100},
+        "B1": {"type": "number", "minimum": 0, "maximum": 100},
+        "B2": {"type": "number", "minimum": 0, "maximum": 100},
+        "B3": {"type": "number", "minimum": 0, "maximum": 100},
+        "B4": {"type": "number", "minimum": 0, "maximum": 100},
+        "S1": {"type": "number", "minimum": 0, "maximum": 100},
+        "S2": {"type": "number", "minimum": 0, "maximum": 100},
+        "S4": {"type": "number", "minimum": 0, "maximum": 100}
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "element_id", "exact_quote"],
+        "additionalProperties": false,
+        "properties": {
+          "label": {"enum": ["CORE", "T0", "B1", "B2", "B3", "B4", "S1", "S2", "S4"]},
+          "element_id": {"type": "string"},
+          "exact_quote": {"type": "string", "minLength": 1, "maxLength": 160}
+        }
+      }
+    },
+    "review_flags": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "AUTHOR_ROLE",
+          "QUOTE_BOUNDARY",
+          "NEGATION",
+          "COMMUNITY_ONLY",
+          "INSUFFICIENT_CONTEXT",
+          "TRUNCATED",
+          "CODEBOOK_BOUNDARY",
+          "DATA_QUALITY"
+        ]
+      }
+    },
+    "decision_note": {"type": "string", "maxLength": 160}
+  }
+}

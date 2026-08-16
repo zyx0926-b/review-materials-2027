@@ -1,0 +1,13 @@
+{
+  "protocol": "common blinded thread prompt and common JSON contract",
+  "maximum_output_tokens": 1800,
+  "tools": false,
+  "browsing": false,
+  "models": [
+    {"paper_name": "DeepSeek V4 Flash", "model_identifier": "deepseek-v4-flash"},
+    {"paper_name": "Qwen3.7 Flash", "model_identifier": "qwen3.7-flash"},
+    {"paper_name": "GLM-4.7 Flash", "model_identifier": "glm-4.7-flash"},
+    {"paper_name": "Llama 4 Maverick", "model_identifier": "meta-llama/llama-4-maverick"},
+    {"paper_name": "GPT-5.6 Luna", "model_identifier": "gpt-5.6-luna"}
+  ]
+}

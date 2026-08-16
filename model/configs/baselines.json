@@ -1,0 +1,16 @@
+{
+  "shared_encoder": "training-only DAPT MacBERT",
+  "seed": 42,
+  "models": {
+    "TFIDF_LINEAR": "word and character TF-IDF with a linear classifier",
+    "P0_ONLY": "owner main post only",
+    "TEXT_CONCAT": "all captured elements concatenated in original order",
+    "HIER_TRANSFORMER": "element encoder followed by a thread Transformer",
+    "LABEL_IB": "label queries with an information bottleneck selector",
+    "SPEAKER_GAT": "message graph with reply and same-speaker edges",
+    "SYMMETRIC_DUAL_STREAM": "owner and community streams with two-way exchange",
+    "ARCE_NO_CONTEXT": "ARCE selector and eligibility without context-to-owner interaction"
+  },
+  "neural_training_budget": "same as model/configs/arce.json",
+  "test_policy": "test is read only after model and threshold selection"
+}

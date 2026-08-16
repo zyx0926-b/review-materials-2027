@@ -1,0 +1,5 @@
+case_id,y_true,score
+SYN-EVAL-01,0,0.02
+SYN-EVAL-02,0,0.18
+SYN-EVAL-03,1,0.72
+SYN-EVAL-04,1,0.91

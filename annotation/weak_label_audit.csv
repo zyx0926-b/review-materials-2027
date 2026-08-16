@@ -1,0 +1,6 @@
+task,audited_negatives,estimated_missed_positive_rate,conservative_upper_bound
+CORE,140,0.0157,0.0457
+B1,151,0.0100,0.0370
+B2,199,0.0000,0.0190
+B3,194,0.0056,0.0290
+B4,199,0.0000,0.0190

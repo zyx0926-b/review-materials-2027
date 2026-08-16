@@ -1,0 +1,12 @@
+{
+  "purpose": "experimental ranking for market review after a unique stock match",
+  "text_label_changed_by_market_data": false,
+  "source_or_account_identity_input": false,
+  "stock_identity_input": false,
+  "absolute_date_input": false,
+  "future_price_input": false,
+  "market_feature_time_boundary": "information available by posting time",
+  "seeds": [42, 43, 44],
+  "negative_controls": ["wrong stock", "wrong date"],
+  "output": "review priority only"
+}

@@ -1,0 +1,6 @@
+evaluation_set,task,n,raw_agreement,cohen_kappa,gwet_ac1,positive,negative,unknown,purpose
+later_time_natural,CORE,2000,0.9935,0.2321,,13,1987,0,time-shifted observation
+challenge,CORE,600,0.9400,0.5980,0.9352,50,547,3,hard semantic boundaries
+challenge,full_label_vector,600,0.6650,0.4499,0.6589,,,,joint label agreement
+role_swap,CORE,350,0.9514,0.2470,0.9498,14,335,1,speaker responsibility
+speaker_audit,speaker_role,100,0.9700,0.9340,0.9400,58,42,0,upstream speaker parsing

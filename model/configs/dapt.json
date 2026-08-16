@@ -1,0 +1,29 @@
+{
+  "base_encoder": "hfl/chinese-macbert-base",
+  "source_split": "TRAIN only",
+  "threads": 159943,
+  "labels_read": false,
+  "source_group_read": false,
+  "max_elements_per_thread": 16,
+  "role_tokens": {
+    "OWNER_POST": "[unused1]",
+    "OWNER_COMMENT": "[unused2]",
+    "COMMUNITY_COMMENT": "[unused3]",
+    "QUOTED_SOURCE": "[unused4]",
+    "ROLE_UNCERTAIN": "[unused5]"
+  },
+  "sequence_length": 128,
+  "mlm_probability": 0.15,
+  "batch_size": 32,
+  "gradient_accumulation": 2,
+  "epochs": 1,
+  "updates": 5313,
+  "learning_rate": 0.00005,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.06,
+  "monitor_modulus": 100,
+  "monitor_batches": 100,
+  "checkpoint_interval": 1000,
+  "monitor_mlm_loss_before": 1.9598439093,
+  "monitor_mlm_loss_after": 1.0464413872
+}
