@@ -20,7 +20,7 @@ Candidate labels from a large language model were not treated as human truth. Ru
 
 Accounts do not cross training, validation, and test sets. Near-duplicate text is kept on one side of the split. The training set is used to fit parameters. The validation set selects model structure, training checkpoint, decision threshold, and calibration. The test set is used only after choices are fixed.
 
-Separate human tests probe later-time content, hard semantics, speaker role swaps, and speaker parsing. These behavior tests do not estimate natural prevalence.
+Separate human tests probe hard semantics, speaker role swaps, and speaker parsing. These behavior tests do not estimate natural prevalence.
 
 ## Known limitations
 

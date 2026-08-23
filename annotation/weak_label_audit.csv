@@ -1,6 +1,2 @@
-task,audited_negatives,estimated_missed_positive_rate,conservative_upper_bound
-CORE,140,0.0157,0.0457
-B1,151,0.0100,0.0370
-B2,199,0.0000,0.0190
-B3,194,0.0056,0.0290
-B4,199,0.0000,0.0190
+audit_scope,total_reviewed,missed_positive_rate,candidate_positive_support_rate
+stratified_manual_audit,1000,0.0023,0.4933
