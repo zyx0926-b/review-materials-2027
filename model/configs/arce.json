@@ -37,6 +37,6 @@
     "checkpoint_metric": "validation CORE AUPRC",
     "threshold_rule": "maximum validation CORE F1"
   },
-  "final_stability_seeds": [42, 43, 44],
+  "final_stability_seeds": [42, 43, 44, 45, 46],
   "source_identity_is_model_input": false
 }

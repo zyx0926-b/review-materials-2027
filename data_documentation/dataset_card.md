@@ -10,15 +10,15 @@ One source group begins with monthly public account records from the Securities 
 
 ## Labels
 
-CORE is the independent binary screening target. T0 describes investment discussion. B1-B4 describe observable owner conduct. S1, S2, and S4 describe community response. Values are `0`, `1`, or `U`. Positive decisions include exact evidence spans from eligible speakers. See `annotation/codebook_en.md`.
+CORE is the independent binary screening target. T0 describes investment discussion. B1-B4 describe observable owner conduct. S1, S2, and S4 describe community response. Values are `0`, `1`, or `U`. Classification labels cover all test threads. Evidence annotations identify exact spans from eligible speakers. See `annotation/codebook_en.md`.
 
 ## Quality control
 
-Candidate labels from a large language model were not treated as human truth. Rules were developed on 300 human cases, checked once on a disjoint 300-case calibration set, and tested on 20,000 source-balanced cases. Audited negative decisions were sufficiently precise for supervised negatives. Candidate positives were independently reviewed by two annotators and adjudicated when needed. The final origins are recorded in `split_statistics.csv` and `annotation/workflow.md`.
+Candidate labels from a large language model were not treated as human truth. Rules were developed on 300 human cases, checked once on a disjoint 300-case calibration set, and tested on 20,000 source-balanced cases. Audited negative decisions were sufficiently precise for supervised negatives. Candidate positives were independently reviewed by two annotators and adjudicated when needed. The initial annotation origins are recorded in `label_origins.csv` and `annotation/workflow.md`.
 
 ## Split design
 
-Accounts do not cross training, validation, and test sets. Near-duplicate text is kept on one side of the split. The training set is used to fit parameters. The validation set selects model structure, training checkpoint, decision threshold, and calibration. The test set is used only after choices are fixed.
+Accounts do not cross training, validation, and test sets. Near-duplicate text is kept on one side of the split. The training set is used to fit parameters. The validation set selects model structure, training checkpoint, decision threshold, and calibration. The test set is used only after choices are fixed. All 20,252 test threads have human decisions for the nine labels: 19,537 receive independent dual review with adjudication, and 715 have prior human reviews. CORE has 270 positive, 18,575 negative, and 1,407 undecidable labels. Undecidable labels are excluded from each task's metrics.
 
 Separate human tests probe hard semantics, speaker role swaps, and speaker parsing. These behavior tests do not estimate natural prevalence.
 

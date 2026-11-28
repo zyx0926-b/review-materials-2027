@@ -1,0 +1,12 @@
+{
+  "models": ["ARCE_FULL_CONTROLLED_512", "SYMMETRIC_DUAL_STREAM_512"],
+  "seeds": [42, 43, 44, 45, 46],
+  "max_steps": 20000,
+  "minimum_steps": 10000,
+  "validation_interval": 500,
+  "early_stop_patience": 6,
+  "checkpoint_selection": "maximum validation CORE AUPRC after step 10000",
+  "threshold_selection": "maximum validation CORE F1; ties use the largest threshold",
+  "test_labels": "human decisions for all nine active labels; U masked per task",
+  "reporting": "per-seed metrics, arithmetic mean, and sample standard deviation"
+}

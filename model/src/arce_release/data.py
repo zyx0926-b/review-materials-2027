@@ -269,7 +269,11 @@ def _eligible_role(task: str, role: str) -> bool:
 
 
 def _evidence_ids(row: dict[str, Any], task: str) -> set[str]:
-    by_label = row.get("acceptable_evidence_by_label", {})
+    by_label = row.get("acceptable_evidence_by_label")
+    if by_label is None:
+        by_label = {}
+        for item in row.get("evidence", []):
+            by_label.setdefault(item["label"], []).append(item)
     labels = ("B1", "B2", "B3", "B4") if task == "CORE" else (task,)
     result: set[str] = set()
     for label in labels:

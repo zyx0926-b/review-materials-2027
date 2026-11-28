@@ -1,6 +1,6 @@
-# ARCE Review Materials
+# ARCE: Code and Supplementary Materials
 
-This repository accompanies an anonymous submission on investment solicitation risk screening in Chinese financial social media threads. It contains the material needed to understand the experiments and inspect the implementation. The paper remains self-contained.
+This repository accompanies ARCE, a study of investment solicitation risk screening in Chinese financial social media threads. It contains the material needed to understand the experiments and inspect the implementation. The paper remains self-contained.
 
 ## Contents
 
@@ -29,6 +29,6 @@ The example command evaluates a small synthetic prediction file. Full training u
 
 ## Data boundary
 
-The repository does not contain full Weibo text, account mappings, direct post links, annotation workbooks, raw language-model responses, model checkpoints, or licensed CSMAR records. These materials contain protected platform content, identifiers, or licensed data. The released schemas, synthetic examples, aggregate tables, prompts, code, and configurations allow reviewers to inspect each experimental component without exposing those records.
+The repository does not contain full Weibo text, account mappings, direct post links, annotation workbooks, raw language-model responses, model checkpoints, or licensed CSMAR records. These materials contain protected platform content, identifiers, or licensed data.
 
 All outputs are screening aids. A positive CORE score raises reading priority. It is not a legal finding.
